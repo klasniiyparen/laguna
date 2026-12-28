@@ -1,4 +1,4 @@
-const version='laguna-shell-1'
+const version='laguna-shell-2'
 const root=new URL('./',self.location.href).href
 const files=['index.html','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','maskable.png'].map(p=>root+p)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -15,9 +15,13 @@ self.addEventListener('fetch',event=>{
  const url=new URL(request.url)
  const clean=url.origin+url.pathname
  const key=clean===root?files[0]:clean
- if(request.method!=='GET'||!files.includes(key))return
+ if(request.method!=='GET'||!files.includes(key)||url.searchParams.has('laguna-update'))return
  event.respondWith((async()=>{
  const cache=await caches.open(version)
+ if(key===files[0]){
+ const html=await cache.match(key)
+ if(html)return html
+ }
  try{
  const response=await fetch(request,{cache:'no-cache'})
  if(response.ok&&!response.redirected){
@@ -28,3 +32,4 @@ self.addEventListener('fetch',event=>{
  }catch{return await cache.match(key)||Response.error()}
  })())
 })
+
