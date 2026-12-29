@@ -6,8 +6,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#063472",
-  "theme_color": "#046aa4",
+  "background_color": "#06254b",
+  "theme_color": "#06254b",
   "description": "Морская головоломка с каскадами, бонусами и картой уровней.",
   "categories": [
     "games",
@@ -32,3 +32,4 @@
     }
   ]
 }
+
