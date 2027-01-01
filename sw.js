@@ -1,4 +1,4 @@
-const version='laguna-shell-10'
+const version='laguna-shell-11'
 const root=new URL('./',self.location.href).href
 const files=['index.html','supabase.js','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','maskable.png'].map(p=>root+p)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
